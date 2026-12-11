@@ -24,6 +24,30 @@
           "value": "它给出显式界:记窗口常数为 256、整数参数(根号二除以它即得旋转数)与该参数加 3 三者之积;当公差大于窗口常数时,窗口常数与公差之积小于公差的平方,而后者又小于等差数列长度,使每个删除掩码在差很大的每个等差数列中放入一个零。这推动了邻域2-跟踪性与相对稠密跟踪。\n\n证明使用由根号二的无理性得到的丢番图界:旋转数(根号二除以整数参数)的任一正整数倍到最近整数的距离,至少为整数参数、该参数加 3 与倍数三者之积的倒数;并对圆周上 17 个点作抽屉原理,从而说明以公差乘以旋转数为步长的旋转轨道,在窗口常数与公差之积那么多步之内必进入每个长度为四分之一的闭区间。"
         }
       },
+      "review": {
+        "boundary_cases": "$j=0$ allowed; $j=Pp$ allowed; endpoints $a=0$ and $a=3/4$ included; target interval closed.",
+        "correspondence": {
+          "conclusion": "Some integer $0\\le j\\le 256M(M+3)p$ has $\\{\\theta+jp\\sqrt2/M\\}\\in[a,a+1/4]$ (closed interval).",
+          "correspondence": "The Lean statement quantifies ∀ M ≥ 1, ∀ p ≥ 1, ∀ θ : ℝ, ∀ a ∈ [0, 3/4], ∃ j : ℕ with j ≤ 256*M*(M+3)*p and Int.fract(θ + j*p*(√2/M)) ∈ Icc a (a+1/4). This is Lemma 2 verbatim, with {t} = t − ⌊t⌋ = Int.fract. Natural-number arithmetic appears only in the bound, with no subtraction or division, and M ≥ 1 rules out division by zero. Both endpoints and the closed target interval match the source. I re-derived the proof: ‖kα‖ ≥ 1/(M(M+3)k) from |2k²−M²m²| ≥ 1, the 17-point pigeonhole, and j < q/|e| ≤ q²p/κ ≤ Pp. The lemma as stated is correct.",
+          "definitions": "$\\{t\\}=t-\\lfloor t\\rfloor$ (fractional part, Mathlib `Int.fract`). $\\alpha=\\sqrt2/M$, $P=256M(M+3)$. No further notions.",
+          "hypotheses": "$M\\ge1$ integer, $p\\ge1$ integer, $0\\le a\\le3/4$.",
+          "reviewer": "site-review-xOV1sSvwBTdceryAVw7EX6IkDXsk3iX7woXhy25-34M",
+          "scope": "Original curated target direct-fdb77694cf1d88e37d99b89a / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Write $\\{t\\}=t-\\lfloor t\\rfloor$. Let $M\\ge1$ be an integer, $\\alpha=\\sqrt2/M$ and $P=256M(M+3)$. For every integer $p\\ge1$, every $\\theta\\in\\mathbb R$ and every $0\\le a\\le3/4$, there is an integer $0\\le j\\le Pp$ with $\\{\\theta+jp\\alpha\\}\\in[a,a+1/4]$."
+        },
+        "dependencies": "Diophantine bound $\\|k\\alpha\\|\\ge 1/(M(M+3)k)$ from irrationality of $\\sqrt2$; pigeonhole on 17 circle points.",
+        "domains": "$M,p,j$ natural numbers ($M,p\\ge1$, $j\\ge0$); $\\theta,a$ real.",
+        "evidence": {
+          "audit_sha256": "2d50f4186a411b9d12a7ccc2579a02a5edefec6f066a788afa54fe0df7d7c659",
+          "owner_pull_request": 1,
+          "proposal_sha256": "723d64655fa617b4ad1e6a8af06f53e685d93df99ce326c1da7a722db2a62824"
+        },
+        "nonvacuity": "Hypotheses are satisfied e.g. by $M=p=1$, $\\theta=0$, $a=1/8$ (used in the source with $a=1/8$ and $5/8$, and with $p=1$ in Corollary 5).",
+        "preparer": "site-publication-e141acfc2c83abdf20a2478b64886edd7a310c7f",
+        "reviewer": "site-review-xOV1sSvwBTdceryAVw7EX6IkDXsk3iX7woXhy25-34M",
+        "source_sha256": "142bf3881fc7225cdfbe7795cb254dff34d666309a09f27adb81603ef1bd3950",
+        "target_digest": "81cb6f64356d3682ca3c4f53167be9889e2f9588b9db5f57ef8bfed2c13af697"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "e141acfc2c83abdf20a2478b64886edd7a310c7f",
         "sha256": "142bf3881fc7225cdfbe7795cb254dff34d666309a09f27adb81603ef1bd3950"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "81cb6f64356d3682ca3c4f53167be9889e2f9588b9db5f57ef8bfed2c13af697"
     }
   }
