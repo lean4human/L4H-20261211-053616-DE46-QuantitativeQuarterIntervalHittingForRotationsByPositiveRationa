@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-053616-DE46-QuantitativeQuarterIntervalHittingForRotationsByPositiveRationa",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Write $\\{t\\}=t-\\lfloor t\\rfloor$. Let $M\\ge1$ be an integer, $\\alpha=\\sqrt2/M$ and $P=256M(M+3)$. For every integer $p\\ge1$, every $\\theta\\in\\mathbb R$ and every $0\\le a\\le3/4$, there is an integer $0\\le j\\le Pp$ with $\\{\\theta+jp\\alpha\\}\\in[a,a+1/4]$.",
+          "title": "Quantitative quarter-interval hitting for rotations by positive rational multiples of root two",
+          "value": "It gives an explicit bound: let the window constant be 256 times the integer parameter by which the square root of two is divided, times three more than that parameter; for differences larger than the window constant, the window constant times the difference is less than the square of the difference, which is less than the progression length, so each deletion mask puts a zero in every progression of large difference. This drives neighborhood 2-shadowing and syndetic tracing.\n\nThe proof uses the Diophantine bound, coming from the irrationality of the square root of two, that the distance from any positive integer multiple of the rotation number (the square root of two divided by the integer parameter) to the nearest integer is at least the reciprocal of the product of the integer parameter, that parameter plus three, and the multiplier, together with a pigeonhole argument on 17 points of the circle, to show that the orbit of the rotation by the difference times the rotation number meets every closed interval of length one quarter within a number of steps equal to the window constant times the difference."
+        },
+        "zh": {
+          "statement": "记 $\\{t\\}=t-\\lfloor t\\rfloor$。设 $M\\ge1$ 为整数,$\\alpha=\\sqrt2/M$,$P=256M(M+3)$。则对每个整数 $p\\ge1$、每个 $\\theta\\in\\mathbb R$ 及每个 $0\\le a\\le3/4$,存在整数 $0\\le j\\le Pp$ 使 $\\{\\theta+jp\\alpha\\}\\in[a,a+1/4]$。",
+          "title": "按根号二的正有理倍数旋转对四分之一区间的定量命中",
+          "value": "它给出显式界:记窗口常数为 256、整数参数(根号二除以它即得旋转数)与该参数加 3 三者之积;当公差大于窗口常数时,窗口常数与公差之积小于公差的平方,而后者又小于等差数列长度,使每个删除掩码在差很大的每个等差数列中放入一个零。这推动了邻域2-跟踪性与相对稠密跟踪。\n\n证明使用由根号二的无理性得到的丢番图界:旋转数(根号二除以整数参数)的任一正整数倍到最近整数的距离,至少为整数参数、该参数加 3 与倍数三者之积的倒数;并对圆周上 17 个点作抽屉原理,从而说明以公差乘以旋转数为步长的旋转轨道,在窗口常数与公差之积那么多步之内必进入每个长度为四分之一的闭区间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 141–146, 137",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (explicit bound). The qualitative idea of irrational-rotation coding is credited to zeb (MathOverflow 375212, 2020).",
+        "revision": "e141acfc2c83abdf20a2478b64886edd7a310c7f",
+        "sha256": "142bf3881fc7225cdfbe7795cb254dff34d666309a09f27adb81603ef1bd3950"
+      },
+      "state": "preparing",
+      "target_digest": "81cb6f64356d3682ca3c4f53167be9889e2f9588b9db5f57ef8bfed2c13af697"
+    }
+  }
 }
