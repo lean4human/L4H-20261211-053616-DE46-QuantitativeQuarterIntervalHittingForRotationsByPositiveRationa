@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $\\{t\\}=t-\\lfloor t\\rfloor$. Let $M\\ge1$ be an integer, $\\alpha=\\sqrt2/M$ and $P=256M(M+3)$. For every integer $p\\ge1$, every $\\theta\\in\\mathbb R$ and every $0\\le a\\le3/4$, there is an integer $0\\le j\\le Pp$ with $\\{\\theta+jp\\alpha\\}\\in[a,a+1/4]$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Lemma (rotation): M ≥ 1, α = √2/M, P = 256 M (M+3). For every p ≥ 1, θ ∈ ℝ and\n-- 0 ≤ a ≤ 3/4, some integer 0 ≤ j ≤ P p satisfies {θ + j p α} ∈ [a, a + 1/4],\n-- where {t} = t - ⌊t⌋ is `Int.fract t`.\ndef wishpool_target_prop : Prop :=\n  ∀ M : ℕ, 1 ≤ M → ∀ p : ℕ, 1 ≤ p → ∀ θ : ℝ, ∀ a : ℝ, 0 ≤ a → a ≤ 3 / 4 →\n    ∃ j : ℕ, j ≤ 256 * M * (M + 3) * p ∧\n      Int.fract (θ + (j : ℝ) * (p : ℝ) * (Real.sqrt 2 / (M : ℝ))) ∈ Set.Icc a (a + 1 / 4)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e141acfc2c83abdf20a2478b64886edd7a310c7f",
+  "reading": {
+    "en": {
+      "contribution": "The proof uses the Diophantine bound, coming from the irrationality of the square root of two, that the distance from any positive integer multiple of the rotation number (the square root of two divided by the integer parameter) to the nearest integer is at least the reciprocal of the product of the integer parameter, that parameter plus three, and the multiplier, together with a pigeonhole argument on 17 points of the circle, to show that the orbit of the rotation by the difference times the rotation number meets every closed interval of length one quarter within a number of steps equal to the window constant times the difference.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang (explicit bound). The qualitative idea of irrational-rotation coding is credited to zeb (MathOverflow 375212, 2020).",
+      "motivation": "It gives an explicit bound: let the window constant be 256 times the integer parameter by which the square root of two is divided, times three more than that parameter; for differences larger than the window constant, the window constant times the difference is less than the square of the difference, which is less than the progression length, so each deletion mask puts a zero in every progression of large difference. This drives neighborhood 2-shadowing and syndetic tracing.",
+      "statement": "Write $\\{t\\}=t-\\lfloor t\\rfloor$. Let $M\\ge1$ be an integer, $\\alpha=\\sqrt2/M$ and $P=256M(M+3)$. For every integer $p\\ge1$, every $\\theta\\in\\mathbb R$ and every $0\\le a\\le3/4$, there is an integer $0\\le j\\le Pp$ with $\\{\\theta+jp\\alpha\\}\\in[a,a+1/4]$.",
+      "title": "Quantitative quarter-interval hitting for rotations by positive rational multiples of root two"
+    },
+    "zh": {
+      "contribution": "证明使用由根号二的无理性得到的丢番图界:旋转数(根号二除以整数参数)的任一正整数倍到最近整数的距离,至少为整数参数、该参数加 3 与倍数三者之积的倒数;并对圆周上 17 个点作抽屉原理,从而说明以公差乘以旋转数为步长的旋转轨道,在窗口常数与公差之积那么多步之内必进入每个长度为四分之一的闭区间。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明(显式界)。无理旋转编码的定性想法归功于 zeb(MathOverflow 375212,2020)。",
+      "motivation": "它给出显式界:记窗口常数为 256、整数参数(根号二除以它即得旋转数)与该参数加 3 三者之积;当公差大于窗口常数时,窗口常数与公差之积小于公差的平方,而后者又小于等差数列长度,使每个删除掩码在差很大的每个等差数列中放入一个零。这推动了邻域2-跟踪性与相对稠密跟踪。",
+      "statement": "记 $\\{t\\}=t-\\lfloor t\\rfloor$。设 $M\\ge1$ 为整数,$\\alpha=\\sqrt2/M$,$P=256M(M+3)$。则对每个整数 $p\\ge1$、每个 $\\theta\\in\\mathbb R$ 及每个 $0\\le a\\le3/4$,存在整数 $0\\le j\\le Pp$ 使 $\\{\\theta+jp\\alpha\\}\\in[a,a+1/4]$。",
+      "title": "按根号二的正有理倍数旋转对四分之一区间的定量命中"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-053616-DE46-QuantitativeQuarterIntervalHittingForRotationsByPositiveRationa",
+  "review_scope": {
+    "boundary_cases": "$j=0$ allowed; $j=Pp$ allowed; endpoints $a=0$ and $a=3/4$ included; target interval closed.",
+    "correspondence": {
+      "conclusion": "Some integer $0\\le j\\le 256M(M+3)p$ has $\\{\\theta+jp\\sqrt2/M\\}\\in[a,a+1/4]$ (closed interval).",
+      "correspondence": "The Lean statement quantifies ∀ M ≥ 1, ∀ p ≥ 1, ∀ θ : ℝ, ∀ a ∈ [0, 3/4], ∃ j : ℕ with j ≤ 256*M*(M+3)*p and Int.fract(θ + j*p*(√2/M)) ∈ Icc a (a+1/4). This is Lemma 2 verbatim, with {t} = t − ⌊t⌋ = Int.fract. Natural-number arithmetic appears only in the bound, with no subtraction or division, and M ≥ 1 rules out division by zero. Both endpoints and the closed target interval match the source. I re-derived the proof: ‖kα‖ ≥ 1/(M(M+3)k) from |2k²−M²m²| ≥ 1, the 17-point pigeonhole, and j < q/|e| ≤ q²p/κ ≤ Pp. The lemma as stated is correct.",
+      "definitions": "$\\{t\\}=t-\\lfloor t\\rfloor$ (fractional part, Mathlib `Int.fract`). $\\alpha=\\sqrt2/M$, $P=256M(M+3)$. No further notions.",
+      "hypotheses": "$M\\ge1$ integer, $p\\ge1$ integer, $0\\le a\\le3/4$.",
+      "reviewer": "site-review-xOV1sSvwBTdceryAVw7EX6IkDXsk3iX7woXhy25-34M",
+      "scope": "Original curated target direct-fdb77694cf1d88e37d99b89a / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Write $\\{t\\}=t-\\lfloor t\\rfloor$. Let $M\\ge1$ be an integer, $\\alpha=\\sqrt2/M$ and $P=256M(M+3)$. For every integer $p\\ge1$, every $\\theta\\in\\mathbb R$ and every $0\\le a\\le3/4$, there is an integer $0\\le j\\le Pp$ with $\\{\\theta+jp\\alpha\\}\\in[a,a+1/4]$."
+    },
+    "dependencies": "Diophantine bound $\\|k\\alpha\\|\\ge 1/(M(M+3)k)$ from irrationality of $\\sqrt2$; pigeonhole on 17 circle points.",
+    "domains": "$M,p,j$ natural numbers ($M,p\\ge1$, $j\\ge0$); $\\theta,a$ real.",
+    "nonvacuity": "Hypotheses are satisfied e.g. by $M=p=1$, $\\theta=0$, $a=1/8$ (used in the source with $a=1/8$ and $5/8$, and with $p=1$ in Corollary 5).",
+    "preparer": "site-publication-e141acfc2c83abdf20a2478b64886edd7a310c7f",
+    "reviewer": "site-review-xOV1sSvwBTdceryAVw7EX6IkDXsk3iX7woXhy25-34M",
+    "source_sha256": "142bf3881fc7225cdfbe7795cb254dff34d666309a09f27adb81603ef1bd3950",
+    "target_digest": "81cb6f64356d3682ca3c4f53167be9889e2f9588b9db5f57ef8bfed2c13af697"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 141–146, 137",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (explicit bound). The qualitative idea of irrational-rotation coding is credited to zeb (MathOverflow 375212, 2020).",
+    "revision": "e141acfc2c83abdf20a2478b64886edd7a310c7f",
+    "sha256": "142bf3881fc7225cdfbe7795cb254dff34d666309a09f27adb81603ef1bd3950"
+  },
+  "source_digest": "142bf3881fc7225cdfbe7795cb254dff34d666309a09f27adb81603ef1bd3950",
+  "sources": {
+    "README.md": {
+      "sha256": "142bf3881fc7225cdfbe7795cb254dff34d666309a09f27adb81603ef1bd3950"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Lemma (rotation): M ≥ 1, α = √2/M, P = 256 M (M+3). For every p ≥ 1, θ ∈ ℝ and\n-- 0 ≤ a ≤ 3/4, some integer 0 ≤ j ≤ P p satisfies {θ + j p α} ∈ [a, a + 1/4],\n-- where {t} = t - ⌊t⌋ is `Int.fract t`.\ndef wishpool_target_prop : Prop :=\n  ∀ M : ℕ, 1 ≤ M → ∀ p : ℕ, 1 ≤ p → ∀ θ : ℝ, ∀ a : ℝ, 0 ≤ a → a ≤ 3 / 4 →\n    ∃ j : ℕ, j ≤ 256 * M * (M + 3) * p ∧\n      Int.fract (θ + (j : ℝ) * (p : ℝ) * (Real.sqrt 2 / (M : ℝ))) ∈ Set.Icc a (a + 1 / 4)\n",
+    "state": "preparing",
+    "target_digest": "81cb6f64356d3682ca3c4f53167be9889e2f9588b9db5f57ef8bfed2c13af697"
+  },
+  "target_id": "proposition"
+}
